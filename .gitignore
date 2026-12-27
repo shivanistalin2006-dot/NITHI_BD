@@ -10,8 +10,6 @@ dist/
 Thumbs.db
 *.log
 
-# Private personal media (excluded from Git)
+# Private personal video (excluded from Git)
 public/assets/videos/*
 !public/assets/videos/README.md
-public/assets/music/*
-!public/assets/music/README.md

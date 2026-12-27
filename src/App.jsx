@@ -69,23 +69,26 @@ export function App() {
       });
   }, [isMusicAvailable]);
 
-  // Attempt immediate playback upon entering AND unlock cleanly on the very first touch/pointer/key anywhere
+  // Attempt immediate playback upon entering AND unlock cleanly on the very first tap/click/key anywhere
   useEffect(() => {
     startMusic();
 
     const handleFirstInteraction = (e) => {
       if (e.target?.closest?.('.floating-music-dock')) return;
       if (userChoseMuteRef.current) return;
+      if (audioRef.current && !audioRef.current.paused) return;
       startMusic();
     };
 
-    window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
-    window.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('click', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('touchend', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('pointerup', handleFirstInteraction, { capture: true, passive: true });
     window.addEventListener('keydown', handleFirstInteraction, { capture: true });
 
     return () => {
-      window.removeEventListener('pointerdown', handleFirstInteraction, { capture: true });
-      window.removeEventListener('touchstart', handleFirstInteraction, { capture: true });
+      window.removeEventListener('click', handleFirstInteraction, { capture: true });
+      window.removeEventListener('touchend', handleFirstInteraction, { capture: true });
+      window.removeEventListener('pointerup', handleFirstInteraction, { capture: true });
       window.removeEventListener('keydown', handleFirstInteraction, { capture: true });
     };
   }, [startMusic]);
