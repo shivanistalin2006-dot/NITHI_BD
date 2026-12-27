@@ -10,11 +10,8 @@ dist/
 Thumbs.db
 *.log
 
-# Private personal video (excluded from Git)
-public/assets/videos/darling-video.mp4
-public/assets/videos/*.mp4
-public/assets/videos/*.mp4.mp4
-public/assets/videos/*.mov
-public/assets/videos/*.webm
-public/assets/videos/*.m4v
-public/assets/videos/*.ogg
+# Private personal media (excluded from Git)
+public/assets/videos/*
+!public/assets/videos/README.md
+public/assets/music/*
+!public/assets/music/README.md

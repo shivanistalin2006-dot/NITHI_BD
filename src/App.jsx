@@ -21,9 +21,12 @@ export function App() {
   const [isLetterOpen, setIsLetterOpen] = useState(false);
   const [isCertificateSigned, setIsCertificateSigned] = useState(false);
 
-  // Continuous background music (starts on first Welcome interaction, continues alongside silent video)
+  // Continuous background music: tries playing on entry and starts on very first mobile/desktop interaction
   const audioRef = useRef(null);
   const userChoseMuteRef = useRef(false);
+  const musicVolumeRef = useRef(0.55);
+
+  const [musicVolume, setMusicVolume] = useState(0.55);
   const [hasStartedMusic, setHasStartedMusic] = useState(false);
   const [isMusicMuted, setIsMusicMuted] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -35,65 +38,135 @@ export function App() {
   )}`;
   const isMusicAvailable = hasBirthdayMusic && !hasMusicError;
 
-  const startMusicOnFirstInteraction = useCallback(() => {
-    if (userChoseMuteRef.current || hasStartedMusic) return;
-
-    setHasStartedMusic(true);
-    setIsMusicMuted(false);
+  const startMusic = useCallback(() => {
+    if (userChoseMuteRef.current) return;
 
     const audio = audioRef.current;
-    if (!audio || !isMusicAvailable) return;
+    if (!audio || !isMusicAvailable) {
+      setHasStartedMusic(true);
+      setIsMusicMuted(false);
+      setIsMusicPlaying(true);
+      return;
+    }
 
-    audio.volume = 0.48;
+    const targetVol = musicVolumeRef.current > 0 ? musicVolumeRef.current : 0.55;
+    if (musicVolumeRef.current <= 0) {
+      musicVolumeRef.current = targetVol;
+      setMusicVolume(targetVol);
+    }
+
+    audio.volume = targetVol;
     audio.muted = false;
     audio
       .play()
-      .then(() => setIsMusicPlaying(true))
-      .catch(() => setIsMusicPlaying(false));
-  }, [hasStartedMusic, isMusicAvailable]);
+      .then(() => {
+        setHasStartedMusic(true);
+        setIsMusicMuted(false);
+        setIsMusicPlaying(true);
+      })
+      .catch(() => {
+        // Mobile browsers may block audio before the user's first tap; first-interaction listener handles it
+      });
+  }, [isMusicAvailable]);
+
+  // Attempt immediate playback upon entering AND unlock cleanly on the very first touch/pointer/key anywhere
+  useEffect(() => {
+    startMusic();
+
+    const handleFirstInteraction = (e) => {
+      if (e.target?.closest?.('.floating-music-dock')) return;
+      if (userChoseMuteRef.current) return;
+      startMusic();
+    };
+
+    window.addEventListener('pointerdown', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('touchstart', handleFirstInteraction, { capture: true, passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { capture: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, { capture: true });
+      window.removeEventListener('touchstart', handleFirstInteraction, { capture: true });
+      window.removeEventListener('keydown', handleFirstInteraction, { capture: true });
+    };
+  }, [startMusic]);
 
   const handleToggleMusic = useCallback(() => {
     const audio = audioRef.current;
+    const currentlyActive = hasStartedMusic && !isMusicMuted && musicVolume > 0;
 
-    // If music hasn't started yet, clicking the floating button starts it immediately
-    if (!hasStartedMusic) {
+    if (!currentlyActive) {
       userChoseMuteRef.current = false;
+      const nextVol = musicVolume > 0 ? musicVolume : 0.55;
+      musicVolumeRef.current = nextVol;
+      setMusicVolume(nextVol);
       setHasStartedMusic(true);
       setIsMusicMuted(false);
 
       if (audio && isMusicAvailable) {
-        audio.volume = 0.48;
+        audio.volume = nextVol;
         audio.muted = false;
         audio
           .play()
           .then(() => setIsMusicPlaying(true))
           .catch(() => setIsMusicPlaying(false));
+      } else {
+        setIsMusicPlaying(true);
       }
       return;
     }
 
-    const nextMuted = !isMusicMuted;
-    userChoseMuteRef.current = nextMuted;
-    setIsMusicMuted(nextMuted);
+    userChoseMuteRef.current = true;
+    setHasStartedMusic(true);
+    setIsMusicMuted(true);
 
-    if (!audio || !isMusicAvailable) {
-      setIsMusicPlaying(!nextMuted);
-      return;
-    }
-
-    if (nextMuted) {
+    if (audio && isMusicAvailable) {
       audio.muted = true;
       audio.pause();
-      setIsMusicPlaying(false);
-    } else {
-      audio.volume = 0.48;
-      audio.muted = false;
-      audio
-        .play()
-        .then(() => setIsMusicPlaying(true))
-        .catch(() => setIsMusicPlaying(false));
     }
-  }, [hasStartedMusic, isMusicMuted, isMusicAvailable]);
+    setIsMusicPlaying(false);
+  }, [hasStartedMusic, isMusicMuted, musicVolume, isMusicAvailable]);
+
+  const handleMusicVolumeChange = useCallback(
+    (nextVolume) => {
+      const clamped = Math.max(0, Math.min(1, nextVolume));
+      musicVolumeRef.current = clamped;
+      setMusicVolume(clamped);
+
+      const audio = audioRef.current;
+      if (clamped === 0) {
+        userChoseMuteRef.current = true;
+        setHasStartedMusic(true);
+        setIsMusicMuted(true);
+        if (audio && isMusicAvailable) {
+          audio.volume = 0;
+          audio.muted = true;
+          audio.pause();
+        }
+        setIsMusicPlaying(false);
+        return;
+      }
+
+      userChoseMuteRef.current = false;
+      setHasStartedMusic(true);
+      setIsMusicMuted(false);
+
+      if (audio && isMusicAvailable) {
+        audio.volume = clamped;
+        audio.muted = false;
+        if (audio.paused) {
+          audio
+            .play()
+            .then(() => setIsMusicPlaying(true))
+            .catch(() => setIsMusicPlaying(false));
+        } else {
+          setIsMusicPlaying(true);
+        }
+      } else {
+        setIsMusicPlaying(true);
+      }
+    },
+    [isMusicAvailable]
+  );
 
   const goToStep = useCallback((nextIndex) => {
     setStepIndex(nextIndex);
@@ -103,9 +176,9 @@ export function App() {
 
   // Step 1 -> Step 2
   const handleOpenSurprise = useCallback(() => {
-    startMusicOnFirstInteraction();
+    startMusic();
     goToStep(1);
-  }, [goToStep, startMusicOnFirstInteraction]);
+  }, [goToStep, startMusic]);
 
   // Step 2 (5s auto-timer) -> Step 3
   const handleWishComplete = useCallback(() => {
@@ -171,7 +244,8 @@ export function App() {
   }, [currentStepId]);
 
   const canGoBack = stepIndex > 0 && currentStepId !== 'wish';
-  const effectiveMusicActive = hasStartedMusic && !isMusicMuted && (isMusicAvailable ? isMusicPlaying || true : true);
+  const effectiveMusicActive =
+    hasStartedMusic && !isMusicMuted && musicVolume > 0 && (isMusicAvailable ? isMusicPlaying : true);
 
   return (
     <div className="app-shell">
@@ -183,7 +257,7 @@ export function App() {
           ref={audioRef}
           src={musicSrc}
           loop
-          preload="metadata"
+          preload="auto"
           onPlay={() => setIsMusicPlaying(true)}
           onPause={() => setIsMusicPlaying(false)}
           onError={() => setHasMusicError(true)}
@@ -209,7 +283,7 @@ export function App() {
             <WelcomeSection
               key="welcome"
               onOpenSurprise={handleOpenSurprise}
-              onWelcomeInteract={startMusicOnFirstInteraction}
+              onWelcomeInteract={startMusic}
             />
           )}
 
@@ -258,7 +332,9 @@ export function App() {
         isPlaying={effectiveMusicActive}
         isMuted={isMusicMuted}
         hasStarted={hasStartedMusic}
+        volume={musicVolume}
         onToggle={handleToggleMusic}
+        onVolumeChange={handleMusicVolumeChange}
       />
     </div>
   );

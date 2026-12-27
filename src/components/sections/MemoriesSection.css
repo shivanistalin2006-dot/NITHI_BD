@@ -249,19 +249,27 @@
 }
 
 @media (max-width: 560px) {
+  .memories-section {
+    padding-top: 4.9rem;
+  }
+
   .memories-header-card {
-    padding: 1.85rem 1.1rem 1.45rem;
+    padding: 1.7rem 1rem 1.3rem;
   }
 
   .video-glow-frame {
-    padding: 0.6rem;
+    padding: 0.55rem;
     border-radius: 24px;
   }
 
   .video-viewport,
   .video-ready-placeholder {
-    min-height: 225px;
+    min-height: 210px;
     border-radius: 18px;
+  }
+
+  .dedication-video-el {
+    max-height: 55vh;
   }
 
   .video-controls-panel {
