@@ -1,0 +1,43 @@
+:root {
+  /* Core Kawaii Baby Blue Palette */
+  --color-primary: #A7D8F0;
+  --color-light-blue: #DDF3FF;
+  --color-bg: #F0FAFF;
+  --color-dark-blue: #387CA5;
+  --color-white: #FFFFFF;
+  --color-soft-pink: #FFDCEB;
+  --color-lavender: #E9E0FF;
+
+  /* Harmonious Semantic & Text Tokens */
+  --color-ink: #1F4D6B;
+  --color-ink-muted: #527E9C;
+  --color-pink-accent: #E8749E;
+  --color-pink-deep: #C84D7B;
+  --color-gold-sparkle: #FFD875;
+
+  /* Glassmorphism & Surfaces */
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.9);
+  --surface-card-tint: rgba(221, 243, 255, 0.55);
+  --border-soft: rgba(167, 216, 240, 0.65);
+  --border-pink: rgba(255, 190, 216, 0.75);
+
+  /* Typography */
+  --font-display: 'Quicksand', 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito', 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', 'Dancing Script', 'Segoe Print', cursive;
+  --font-script: 'Dancing Script', 'Caveat', cursive;
+
+  /* Radii */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-pill: 9999px;
+
+  /* Soft Dreamy Shadows */
+  --shadow-soft: 0 10px 30px -8px rgba(56, 124, 165, 0.14), 0 4px 12px -4px rgba(167, 216, 240, 0.25);
+  --shadow-card: 0 18px 42px -12px rgba(56, 124, 165, 0.18), 0 6px 16px -6px rgba(233, 224, 255, 0.4);
+  --shadow-button: 0 8px 22px -6px rgba(56, 124, 165, 0.35);
+  --shadow-pink: 0 10px 26px -8px rgba(232, 116, 158, 0.35);
+}

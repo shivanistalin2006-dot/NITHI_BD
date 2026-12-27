@@ -1,0 +1,92 @@
+.wish-section {
+  min-height: 100dvh;
+  position: relative;
+}
+
+.wish-balloons-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.wish-balloon {
+  position: absolute;
+  top: 14%;
+}
+
+.wish-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 660px;
+  padding: 2.3rem 2rem 2rem;
+  text-align: center;
+}
+
+.wish-floating-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+.wish-title {
+  font-size: clamp(1.95rem, 5vw, 3rem);
+  margin-bottom: 0.55rem;
+}
+
+.wish-subtitle {
+  font-size: clamp(1.45rem, 3.6vw, 1.95rem);
+  color: var(--color-pink-deep);
+  margin-bottom: 1.1rem;
+}
+
+.wish-cake-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.35rem 0 1.2rem;
+}
+
+.wish-timer-wrap {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.wish-timer-label {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 0.45rem;
+}
+
+.wish-timer-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-light-blue);
+  overflow: hidden;
+  border: 1px solid rgba(167, 216, 240, 0.75);
+}
+
+.wish-timer-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #A7D8F0 0%, #387CA5 55%, #FFDCEB 100%);
+  border-radius: 9999px;
+}
+
+@media (max-width: 560px) {
+  .wish-balloon {
+    opacity: 0.65;
+    transform: scale(0.75);
+  }
+
+  .wish-card {
+    padding: 1.85rem 1.25rem 1.75rem;
+  }
+}

@@ -1,0 +1,110 @@
+.floating-emojis-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.floating-emoji-item {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  will-change: transform, opacity;
+}
+
+.floating-emoji-item.is-blue-heart {
+  filter: drop-shadow(0 4px 12px rgba(56, 124, 165, 0.28));
+}
+
+.floating-emoji-item.is-up {
+  bottom: -3.5rem;
+  animation-name: floatEmojiUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.floating-emoji-item.is-side-right {
+  left: -3.5rem;
+  animation-name: floatEmojiRight;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.floating-emoji-item.is-side-left {
+  right: -3.5rem;
+  animation-name: floatEmojiLeft;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes floatEmojiUp {
+  0% {
+    transform: translate3d(0, 6vh, 0) rotate(var(--rot-start)) scale(0.86);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--peak-opacity);
+  }
+  50% {
+    transform: translate3d(var(--sway-x), -52vh, 0) rotate(calc((var(--rot-start) + var(--rot-end)) / 2)) scale(1.02);
+    opacity: var(--peak-opacity);
+  }
+  84% {
+    opacity: var(--peak-opacity);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway-x) * -0.5), -114vh, 0) rotate(var(--rot-end)) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes floatEmojiRight {
+  0% {
+    transform: translate3d(-6vw, 0, 0) rotate(var(--rot-start)) scale(0.88);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--peak-opacity);
+  }
+  50% {
+    transform: translate3d(52vw, var(--wave-y), 0) rotate(calc((var(--rot-start) + var(--rot-end)) / 2)) scale(1.04);
+    opacity: var(--peak-opacity);
+  }
+  85% {
+    opacity: var(--peak-opacity);
+  }
+  100% {
+    transform: translate3d(112vw, calc(var(--wave-y) * -0.5), 0) rotate(var(--rot-end)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes floatEmojiLeft {
+  0% {
+    transform: translate3d(6vw, 0, 0) rotate(var(--rot-start)) scale(0.88);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--peak-opacity);
+  }
+  50% {
+    transform: translate3d(-52vw, var(--wave-y), 0) rotate(calc((var(--rot-start) + var(--rot-end)) / 2)) scale(1.04);
+    opacity: var(--peak-opacity);
+  }
+  85% {
+    opacity: var(--peak-opacity);
+  }
+  100% {
+    transform: translate3d(-112vw, calc(var(--wave-y) * -0.5), 0) rotate(var(--rot-end)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-emojis-layer {
+    display: none;
+  }
+}

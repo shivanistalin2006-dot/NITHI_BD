@@ -1,0 +1,221 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(221, 243, 255, 0.9) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(255, 220, 235, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 50% 88%, rgba(233, 224, 255, 0.65) 0%, transparent 48%),
+    linear-gradient(180deg, #F0FAFF 0%, #E6F6FF 52%, #F4EEFF 100%);
+  background-attachment: fixed;
+}
+
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-dark-blue);
+  outline-offset: 3px;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Shared Kawaii Surface & Typography Helpers */
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.section-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5.25rem 1.25rem 4.75rem;
+}
+
+.kawaii-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-dark-blue);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.handwritten-subtitle {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Primary & Secondary Dreamy Buttons */
+.btn-dreamy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: var(--color-white);
+  background: linear-gradient(135deg, #5BA8D6 0%, #387CA5 100%);
+  box-shadow: var(--shadow-button);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  user-select: none;
+}
+
+.btn-dreamy:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(56, 124, 165, 0.45);
+  filter: brightness(1.04);
+}
+
+.btn-dreamy:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-dreamy:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 2rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: #7C2B4B;
+  background: linear-gradient(135deg, #FFEBF3 0%, #FFDCEB 55%, #FFC6DF 100%);
+  box-shadow: var(--shadow-pink);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.btn-pink:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -6px rgba(232, 116, 158, 0.42);
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-dark-blue);
+  background: var(--surface-glass-strong);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-soft:hover:not(:disabled) {
+  background: var(--color-light-blue);
+  transform: translateY(-1px);
+}
+
+/* Gentle Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(221, 243, 255, 0.5);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 216, 240, 0.95);
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-blue);
+}
+
+@media (max-width: 640px) {
+  .section-stage {
+    padding: 4.75rem 0.9rem 4.5rem;
+  }
+
+  .btn-dreamy,
+  .btn-pink {
+    padding: 0.82rem 1.3rem;
+    font-size: 0.93rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,30 @@
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-cloud {
+  position: absolute;
+  will-change: transform;
+}
+
+.ambient-heart {
+  position: absolute;
+  opacity: 0.78;
+  will-change: transform;
+}
+
+.ambient-star {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .ambient-cloud svg {
+    width: 88px;
+    height: auto;
+  }
+}
